@@ -1,128 +1,88 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#211044"><link rel="manifest" href="manifest.webmanifest">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#5524a8">
+<link rel="manifest" href="manifest.webmanifest">
 <title>SuperMarket Pro</title>
 <style>
-:root{--bg:#f5f3fa;--panel:#fff;--ink:#24163d;--muted:#766b88;--purple:#5524a8;--yellow:#ffd84d;--line:#e8e1f1;--red:#c73e58;--green:#16865b}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif}
-button,input,select{font:inherit}button{cursor:pointer;border:0;border-radius:10px;padding:11px 15px;background:var(--purple);color:white}
-button.secondary{background:#eee8f8;color:var(--ink)}button.warn{background:var(--red)}button.gold{background:var(--yellow);color:#291b3f;font-weight:bold}
-input,select{padding:11px;border:1px solid var(--line);border-radius:10px;background:white;color:var(--ink);width:100%;min-width:0}
-label{font-size:13px;color:var(--muted);display:block;margin-bottom:6px}.field{display:grid;gap:5px}
-#login{min-height:100vh;display:grid;place-items:center;padding:20px}.loginbox{background:white;padding:28px;border-radius:20px;max-width:420px;width:100%;box-shadow:0 12px 40px #2d14501a}
-.brand{font-weight:900;font-size:23px;color:var(--purple)}.brand span{color:#c09200}
-#app{display:none;min-height:100vh}.layout{display:grid;grid-template-columns:245px 1fr;min-height:100vh}
-aside{background:#211044;color:white;padding:20px 14px}aside .brand{color:white;padding:8px 10px 22px}aside nav{display:grid;gap:7px}
-nav button{background:transparent;text-align:right;color:#eee5ff}nav button.active,nav button:hover{background:#ffffff20}
-main{padding:24px;min-width:0}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px}
-h1{font-size:23px;margin:0 0 7px}h2{font-size:18px;margin:0 0 15px}.muted{color:var(--muted);font-size:13px}
-.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin:18px 0}
-.card,.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:17px;box-shadow:0 4px 16px #2d145008}
-.metric{font-size:25px;font-weight:bold;margin-top:9px}.metric small{font-size:13px}
-.panel{margin-top:16px}.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:13px}.toolbar>*{flex:1;min-width:130px}
-table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:12px 9px;border-bottom:1px solid var(--line);text-align:right}th{color:var(--muted);font-weight:600}
-.tablewrap{overflow:auto}.empty{text-align:center;padding:25px;color:var(--muted)}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.hidden{display:none!important}
-.actions{display:flex;gap:6px;flex-wrap:wrap}.pill{display:inline-block;padding:4px 8px;border-radius:20px;background:#f0eafa;color:var(--purple);font-size:12px}
-#toast{position:fixed;bottom:20px;left:20px;background:#211044;color:white;padding:12px 17px;border-radius:12px;display:none;z-index:9}
-@media(max-width:850px){.layout{grid-template-columns:1fr}aside{padding:10px}aside .brand{padding:6px}aside nav{display:flex;overflow:auto}nav button{white-space:nowrap;padding:9px 12px}main{padding:15px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:520px){.grid2{grid-template-columns:1fr}.top{align-items:flex-start}.metric{font-size:21px}table{min-width:620px}}
+:root{--purple:#5926b5;--purple2:#713bd0;--gold:#ffca28;--ink:#281b42;--muted:#81798e;--bg:#f7f4fc;--line:#ebe6f2;--white:#fff;--green:#16865b;--red:#c7445b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif}button,input,select{font:inherit}button{border:0;border-radius:13px;padding:13px 16px;background:var(--purple);color:white;font-weight:700;cursor:pointer}button:disabled{opacity:.55;cursor:not-allowed}.secondary{background:#f0e8fb;color:var(--purple)}.gold{background:var(--gold);color:#33234d}.danger{background:var(--red)}
+#login{min-height:100vh;display:grid;place-items:center;padding:24px 16px;background:linear-gradient(145deg,#f8f5fd,#f2edf9)}
+.loginbox{width:min(100%,520px);background:white;border-radius:24px;padding:30px 28px;box-shadow:0 18px 55px #30115c12;text-align:center}
+.logo{width:82px;height:82px;margin:0 auto 12px;color:var(--purple)}.brand{font-size:32px;font-weight:900;letter-spacing:-1px;color:var(--purple);direction:ltr}.brand span{color:#f2b900}.subtitle{font-size:17px;color:#4f465d;margin:14px 0 30px}
+.field{text-align:right;margin:0 0 18px}.field label{display:block;color:#625a70;margin:0 0 9px;font-size:16px}.field input{width:100%;height:62px;border:1.5px solid #e7e2ed;border-radius:16px;padding:0 18px;font-size:17px;outline:none;background:white;color:var(--ink)}.field input:focus{border-color:var(--purple);box-shadow:0 0 0 3px #5926b51a}
+.login-actions{display:grid;gap:12px;margin-top:26px}.login-actions button{height:62px;font-size:19px}.login-note{font-size:13px;color:var(--muted);line-height:1.7;margin:18px 0 0}
+#app{display:none;min-height:100vh}.layout{display:grid;grid-template-columns:250px 1fr;min-height:100vh}aside{background:#211044;color:white;padding:20px 14px}.sidebrand{font-size:22px;font-weight:900;padding:10px 8px 24px;direction:ltr;text-align:center}.sidebrand span{color:var(--gold)}nav{display:grid;gap:7px}nav button{background:transparent;color:#eee6ff;text-align:right;font-weight:500}nav button.active,nav button:hover{background:#ffffff20}main{padding:25px;min-width:0}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px}.top h1{font-size:25px;margin:0 0 6px}.muted{color:var(--muted);font-size:13px}.pill{background:#f0eafa;color:var(--purple);border-radius:30px;padding:7px 12px;font-size:12px}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:18px 0}.card,.panel{background:white;border:1px solid var(--line);border-radius:17px;padding:18px;box-shadow:0 5px 18px #2d145008}.metric{font-size:25px;font-weight:800;margin-top:10px}.panel{margin-top:16px}h2{font-size:18px;margin:0 0 15px}.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}.toolbar>*{flex:1;min-width:140px}input,select{padding:12px;border:1px solid var(--line);border-radius:11px;background:white;color:var(--ink);min-width:0}label{font-size:13px;color:var(--muted)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.fieldgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:12px 9px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}th{color:var(--muted);font-weight:600}.empty{text-align:center;padding:24px;color:var(--muted)}.actions{display:flex;gap:6px}.actions button{padding:8px 10px;font-size:12px}.hidden{display:none!important}#toast{position:fixed;bottom:18px;left:18px;background:#211044;color:white;padding:13px 17px;border-radius:12px;display:none;z-index:10;max-width:90vw}
+@media(max-width:850px){.layout{grid-template-columns:1fr}aside{padding:10px}.sidebrand{padding:5px 5px 12px}nav{display:flex;overflow-x:auto}nav button{white-space:nowrap;padding:10px 12px}main{padding:15px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:540px){.loginbox{padding:25px 20px}.brand{font-size:27px}.subtitle{font-size:15px}.field input{height:58px}.login-actions button{height:58px}.grid2,.fieldgrid{grid-template-columns:1fr}.metric{font-size:21px}}
 </style>
 </head>
 <body>
 <section id="login">
  <div class="loginbox">
+  <svg class="logo" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+   <path d="M10 13h12l9 51a8 8 0 0 0 8 7h40a8 8 0 0 0 8-6l8-35H27" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+   <path d="M34 39h52l-5 23H38z" fill="#ffca28"/>
+   <path d="M42 85a5 5 0 1 0 0 .1M76 85a5 5 0 1 0 0 .1" stroke="currentColor" stroke-width="8" stroke-linecap="round"/>
+  </svg>
   <div class="brand">SuperMarket <span>Pro</span></div>
-  <p class="muted">نظام إدارة السوبر ماركت والمبيعات والمخزون</p>
-  <div class="field"><label>البريد الإلكتروني</label><input id="email" type="email" placeholder="name@example.com"></div>
-  <div class="field" style="margin-top:12px"><label>كلمة المرور</label><input id="password" type="password" placeholder="••••••••"></div>
-  <button id="loginBtn" style="width:100%;margin-top:16px">تسجيل الدخول</button>
-  <button id="signupBtn" class="secondary" style="width:100%;margin-top:8px">إنشاء حساب جديد</button>
-  <p class="muted">يلزم إعداد مشروع Supabase أولاً كما هو موضح في ملف README.</p>
+  <p class="subtitle">نظام إدارة السوبر ماركت والمبيعات والمخزون</p>
+  <div class="field"><label for="email">البريد الإلكتروني</label><input id="email" type="email" autocomplete="username" placeholder="name@example.com"></div>
+  <div class="field"><label for="password">كلمة المرور</label><input id="password" type="password" autocomplete="current-password" placeholder="••••••••"></div>
+  <div class="login-actions"><button id="loginBtn">تسجيل الدخول</button><button id="signupBtn" class="secondary">إنشاء حساب جديد</button></div>
+  <p class="login-note" id="authNote"></p>
  </div>
 </section>
 <section id="app">
- <div class="layout">
-  <aside>
-   <div class="brand">SuperMarket <span style="color:#ffd84d">Pro</span></div>
-   <nav id="nav">
-    <button class="active" data-page="dashboard">لوحة التحكم</button>
-    <button data-page="pos">نقطة البيع</button>
-    <button data-page="products">المنتجات والمخزون</button>
-    <button data-page="sales">فواتير البيع</button>
-    <button data-page="expenses">المصروفات</button>
-   </nav>
-   <button id="logout" class="secondary" style="width:100%;margin-top:22px">تسجيل الخروج</button>
-  </aside>
-  <main>
-   <div class="top"><div><h1 id="pageTitle">لوحة التحكم</h1><div class="muted" id="today"></div></div><span class="pill" id="connection">متصل</span></div>
-   <section id="dashboard" class="page">
-    <div class="cards">
-     <div class="card"><div class="muted">مبيعات اليوم</div><div class="metric" id="mSales">0 ج.م</div></div>
-     <div class="card"><div class="muted">عدد الفواتير</div><div class="metric" id="mCount">0</div></div>
-     <div class="card"><div class="muted">عدد المنتجات</div><div class="metric" id="mProducts">0</div></div>
-     <div class="card"><div class="muted">مخزون منخفض</div><div class="metric" id="mLow">0</div></div>
-    </div>
-    <div class="panel"><h2>منتجات وصلت للحد الأدنى</h2><div id="lowList" class="empty">لا توجد بيانات بعد</div></div>
-   </section>
-   <section id="products" class="page hidden">
-    <div class="panel">
-     <h2>إضافة منتج / تعديل بياناته</h2>
-     <div class="grid2">
-      <div class="field"><label>اسم المنتج</label><input id="pName" placeholder="مثال: مياه معدنية"></div>
-      <div class="field"><label>الباركود (اختياري)</label><input id="pBarcode" placeholder="امسح أو اكتب الباركود"></div>
-      <div class="field"><label>سعر البيع بالجنيه</label><input id="pPrice" type="number" min="0" step=".01"></div>
-      <div class="field"><label>سعر الشراء بالجنيه</label><input id="pCost" type="number" min="0" step=".01"></div>
-      <div class="field"><label>الكمية الحالية</label><input id="pQty" type="number" min="0" step="1" value="0"></div>
-      <div class="field"><label>حد التنبيه للمخزون</label><input id="pMin" type="number" min="0" step="1" value="5"></div>
-     </div>
-     <div class="toolbar" style="margin-top:13px"><button id="saveProduct">حفظ المنتج</button><button class="secondary" id="clearProduct">تفريغ الحقول</button></div>
-     <input id="editId" type="hidden">
-    </div>
-    <div class="panel"><h2>قائمة المنتجات</h2><div class="toolbar"><input id="productSearch" placeholder="ابحث بالاسم أو الباركود"></div><div class="tablewrap"><table><thead><tr><th>المنتج</th><th>الباركود</th><th>البيع</th><th>الكمية</th><th>الحد الأدنى</th><th>إجراءات</th></tr></thead><tbody id="productRows"></tbody></table></div></div>
-   </section>
-   <section id="pos" class="page hidden">
-    <div class="grid2">
-     <div class="panel"><h2>إضافة أصناف للفاتورة</h2><div class="field"><label>ابحث بالاسم أو امسح الباركود</label><input id="posSearch" placeholder="اسم المنتج أو الباركود"></div><div id="posResults"></div></div>
-     <div class="panel"><h2>الفاتورة الحالية</h2><div class="tablewrap"><table><thead><tr><th>الصنف</th><th>السعر</th><th>الكمية</th><th></th></tr></thead><tbody id="cartRows"></tbody></table></div><div style="display:flex;justify-content:space-between;margin:18px 0;font-weight:bold">الإجمالي <span id="cartTotal">0.00 ج.م</span></div><div class="field"><label>الخصم بالجنيه</label><input id="discount" type="number" min="0" value="0"></div><button id="checkout" class="gold" style="width:100%;margin-top:12px">إتمام البيع وحفظ الفاتورة</button></div>
-    </div>
-   </section>
-   <section id="sales" class="page hidden"><div class="panel"><h2>فواتير البيع</h2><div class="tablewrap"><table><thead><tr><th>رقم</th><th>التاريخ</th><th>الإجمالي</th><th>الخصم</th><th>الصافي</th></tr></thead><tbody id="salesRows"></tbody></table></div></div></section>
-   <section id="expenses" class="page hidden">
-    <div class="panel"><h2>تسجيل مصروف</h2><div class="grid2"><div class="field"><label>بيان المصروف</label><input id="eTitle" placeholder="مثال: كهرباء"></div><div class="field"><label>المبلغ بالجنيه</label><input id="eAmount" type="number" min="0" step=".01"></div></div><button id="saveExpense" style="margin-top:12px">حفظ المصروف</button></div>
-    <div class="panel"><h2>سجل المصروفات</h2><div class="tablewrap"><table><thead><tr><th>البيان</th><th>المبلغ</th><th>التاريخ</th></tr></thead><tbody id="expenseRows"></tbody></table></div></div>
-   </section>
-  </main>
- </div>
-</section>
-<div id="toast"></div>
+ <div class="layout"><aside><div class="sidebrand">SuperMarket <span>Pro</span></div>
+  <nav id="nav">
+   <button class="active" data-page="dashboard">لوحة التحكم</button><button data-page="pos">نقطة البيع</button><button data-page="products">المنتجات والمخزون</button><button data-page="sales">فواتير البيع</button><button data-page="expenses">المصروفات</button>
+  </nav><button id="logout" class="secondary" style="width:100%;margin-top:22px">تسجيل الخروج</button>
+ </aside><main>
+  <div class="top"><div><h1 id="pageTitle">لوحة التحكم</h1><div class="muted" id="today"></div></div><span class="pill" id="connection">متصل</span></div>
+  <section id="dashboard" class="page"><div class="cards">
+   <div class="card"><div class="muted">مبيعات اليوم</div><div class="metric" id="mSales">0 ج.م</div></div>
+   <div class="card"><div class="muted">عدد الفواتير</div><div class="metric" id="mCount">0</div></div>
+   <div class="card"><div class="muted">عدد المنتجات</div><div class="metric" id="mProducts">0</div></div>
+   <div class="card"><div class="muted">مخزون منخفض</div><div class="metric" id="mLow">0</div></div>
+  </div><div class="panel"><h2>منتجات وصلت للحد الأدنى</h2><div id="lowList" class="empty">لا توجد بيانات بعد</div></div></section>
+  <section id="products" class="page hidden"><div class="panel"><h2>إضافة منتج / تعديل بياناته</h2><div class="fieldgrid">
+   <div class="field"><label>اسم المنتج</label><input id="pName" placeholder="مثال: مياه معدنية"></div><div class="field"><label>الباركود (اختياري)</label><input id="pBarcode" placeholder="امسح أو اكتب الباركود"></div>
+   <div class="field"><label>سعر البيع بالجنيه</label><input id="pPrice" type="number" min="0" step=".01"></div><div class="field"><label>سعر الشراء بالجنيه</label><input id="pCost" type="number" min="0" step=".01"></div>
+   <div class="field"><label>الكمية الحالية</label><input id="pQty" type="number" min="0" value="0"></div><div class="field"><label>حد التنبيه للمخزون</label><input id="pMin" type="number" min="0" value="5"></div>
+  </div><div class="toolbar" style="margin-top:14px"><button id="saveProduct">حفظ المنتج</button><button id="clearProduct" class="secondary">تفريغ الحقول</button></div><input id="editId" type="hidden"></div>
+  <div class="panel"><h2>قائمة المنتجات</h2><div class="toolbar"><input id="productSearch" placeholder="ابحث بالاسم أو الباركود"></div><div class="tablewrap"><table><thead><tr><th>المنتج</th><th>الباركود</th><th>البيع</th><th>الكمية</th><th>الحد الأدنى</th><th>إجراءات</th></tr></thead><tbody id="productRows"></tbody></table></div></div></section>
+  <section id="pos" class="page hidden"><div class="grid2"><div class="panel"><h2>إضافة أصناف للفاتورة</h2><div class="field"><label>ابحث بالاسم أو امسح الباركود</label><input id="posSearch" placeholder="اسم المنتج أو الباركود"></div><div id="posResults"></div></div>
+   <div class="panel"><h2>الفاتورة الحالية</h2><div class="tablewrap"><table><thead><tr><th>الصنف</th><th>السعر</th><th>الكمية</th><th></th></tr></thead><tbody id="cartRows"></tbody></table></div><div style="display:flex;justify-content:space-between;margin:18px 0;font-weight:bold">الإجمالي <span id="cartTotal">0.00 ج.م</span></div><div class="field"><label>الخصم بالجنيه</label><input id="discount" type="number" min="0" value="0"></div><button id="checkout" class="gold" style="width:100%;margin-top:12px">إتمام البيع وحفظ الفاتورة</button></div></div></section>
+  <section id="sales" class="page hidden"><div class="panel"><h2>فواتير البيع</h2><div class="tablewrap"><table><thead><tr><th>رقم</th><th>التاريخ</th><th>الإجمالي</th><th>الخصم</th><th>الصافي</th></tr></thead><tbody id="salesRows"></tbody></table></div></div></section>
+  <section id="expenses" class="page hidden"><div class="panel"><h2>تسجيل مصروف</h2><div class="fieldgrid"><div class="field"><label>بيان المصروف</label><input id="eTitle" placeholder="مثال: كهرباء"></div><div class="field"><label>المبلغ بالجنيه</label><input id="eAmount" type="number" min="0" step=".01"></div></div><button id="saveExpense" style="margin-top:12px">حفظ المصروف</button></div><div class="panel"><h2>سجل المصروفات</h2><div class="tablewrap"><table><thead><tr><th>البيان</th><th>المبلغ</th><th>التاريخ</th></tr></thead><tbody id="expenseRows"></tbody></table></div></div></section>
+ </main></div>
+</section><div id="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
+/* ضع بيانات مشروع Supabase هنا بعد إنشائه */
 const SUPABASE_URL = "ضع_رابط_مشروعك_هنا";
-const SUPABASE_ANON_KEY = "ضع_مفتاح_anon_public_هنا";
+const SUPABASE_PUBLISHABLE_KEY = "ضع_مفتاح_publishable_هنا";
 let db, products=[], cart=[], currentUser=null;
 const $=id=>document.getElementById(id), money=n=>(Number(n)||0).toFixed(2)+" ج.م";
-function toast(s){$('toast').textContent=s;$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',2800)}
-function configured(){return SUPABASE_URL.startsWith('https://')&&SUPABASE_ANON_KEY.length>30}
-async function init(){
- if(!configured()){ $('connection').textContent='يلزم إعداد قاعدة البيانات'; }
- db=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
- const {data:{session}}=await db.auth.getSession();
- if(session){currentUser=session.user;showApp();} 
-}
-$('loginBtn').onclick=async()=>{if(!configured())return toast('أكمل إعداد Supabase في ملف index.html أولاً');const {error}=await db.auth.signInWithPassword({email:$('email').value,password:$('password').value});if(error)toast(error.message);else{currentUser=(await db.auth.getUser()).data.user;showApp();}};
-$('signupBtn').onclick=async()=>{if(!configured())return toast('أكمل إعداد Supabase في ملف index.html أولاً');const {error}=await db.auth.signUp({email:$('email').value,password:$('password').value});toast(error?error.message:'تم إنشاء الحساب. راجع بريدك إذا طُلب تأكيده.');};
+function toast(s){$('toast').textContent=s;$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',3000)}
+function configured(){return SUPABASE_URL.startsWith('https://')&&SUPABASE_PUBLISHABLE_KEY.length>20}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+async function init(){if(!configured()){$('authNote').textContent='اربط قاعدة بيانات Supabase أولاً باتباع خطوات الإعداد.';$('connection').textContent='غير مربوط';return;}db=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);const {data:{session}}=await db.auth.getSession();if(session){currentUser=session.user;showApp();}}
+$('loginBtn').onclick=async()=>{if(!configured())return toast('أكمل إعداد Supabase أولاً');let {error}=await db.auth.signInWithPassword({email:$('email').value,password:$('password').value});if(error)toast(error.message);else{currentUser=(await db.auth.getUser()).data.user;showApp();}};
+$('signupBtn').onclick=async()=>{if(!configured())return toast('أكمل إعداد Supabase أولاً');let {error}=await db.auth.signUp({email:$('email').value,password:$('password').value});toast(error?error.message:'تم إنشاء الحساب. راجع بريدك لتأكيد الحساب إذا كان التأكيد مفعلاً.');};
 $('logout').onclick=async()=>{await db.auth.signOut();location.reload()};
 function showApp(){$('login').style.display='none';$('app').style.display='block';$('today').textContent=new Date().toLocaleDateString('ar-EG');loadAll();}
 $('nav').onclick=e=>{let b=e.target.closest('button[data-page]');if(!b)return;document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.page').forEach(x=>x.classList.add('hidden'));$(b.dataset.page).classList.remove('hidden');$('pageTitle').textContent=b.textContent;if(b.dataset.page==='sales')loadSales();if(b.dataset.page==='expenses')loadExpenses();};
 async function loadAll(){await loadProducts();await refreshDashboard();await loadSales();}
 async function loadProducts(){let {data,error}=await db.from('products').select('*').order('name');if(error)return toast(error.message);products=data||[];renderProducts();renderPosResults();}
-function renderProducts(){let q=$('productSearch').value?.toLowerCase()||'';let rows=products.filter(p=>(p.name+' '+(p.barcode||'')).toLowerCase().includes(q));$('productRows').innerHTML=rows.map(p=>`<tr><td>${esc(p.name)}</td><td>${esc(p.barcode||'-')}</td><td>${money(p.price)}</td><td>${p.quantity}</td><td>${p.min_quantity}</td><td><div class="actions"><button class="secondary" onclick="editProduct('${p.id}')">تعديل</button><button class="warn" onclick="deleteProduct('${p.id}')">حذف</button></div></td></tr>`).join('')||'<tr><td colspan="6" class="empty">لا توجد منتجات</td></tr>';}
-function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function renderProducts(){let q=$('productSearch').value?.toLowerCase()||'';let rows=products.filter(p=>(p.name+' '+(p.barcode||'')).toLowerCase().includes(q));$('productRows').innerHTML=rows.map(p=>`<tr><td>${esc(p.name)}</td><td>${esc(p.barcode||'-')}</td><td>${money(p.price)}</td><td>${p.quantity}</td><td>${p.min_quantity}</td><td><div class="actions"><button class="secondary" onclick="editProduct('${p.id}')">تعديل</button><button class="danger" onclick="deleteProduct('${p.id}')">حذف</button></div></td></tr>`).join('')||'<tr><td colspan="6" class="empty">لا توجد منتجات</td></tr>';}
 $('productSearch').oninput=renderProducts;
-$('saveProduct').onclick=async()=>{let name=$('pName').value.trim(),price=+$('pPrice').value,cost=+$('pCost').value,quantity=+$('pQty').value,min_quantity=+$('pMin').value;if(!name||price<0||!Number.isFinite(price))return toast('أدخل اسم المنتج وسعر بيع صحيح');let obj={name,barcode:$('pBarcode').value.trim()||null,price,cost,quantity,min_quantity,user_id:currentUser.id};let id=$('editId').value;let res=id?await db.from('products').update(obj).eq('id',id):await db.from('products').insert(obj);if(res.error)return toast(res.error.message);clearProduct();await loadProducts();await refreshDashboard();toast('تم حفظ المنتج');};
+$('saveProduct').onclick=async()=>{let name=$('pName').value.trim(),price=+$('pPrice').value,cost=+$('pCost').value,quantity=+$('pQty').value,min_quantity=+$('pMin').value;if(!name||$('pPrice').value===''||price<0||quantity<0||min_quantity<0)return toast('راجع اسم المنتج والأسعار والكميات');let obj={name,barcode:$('pBarcode').value.trim()||null,price,cost,quantity,min_quantity,user_id:currentUser.id};let id=$('editId').value;let res=id?await db.from('products').update(obj).eq('id',id):await db.from('products').insert(obj);if(res.error)return toast(res.error.message);clearProduct();await loadProducts();await refreshDashboard();toast('تم حفظ المنتج');};
 function clearProduct(){['pName','pBarcode','pPrice','pCost'].forEach(x=>$(x).value='');$('pQty').value=0;$('pMin').value=5;$('editId').value='';}
 $('clearProduct').onclick=clearProduct;
 window.editProduct=id=>{let p=products.find(x=>x.id===id);if(!p)return;$('pName').value=p.name;$('pBarcode').value=p.barcode||'';$('pPrice').value=p.price;$('pCost').value=p.cost;$('pQty').value=p.quantity;$('pMin').value=p.min_quantity;$('editId').value=p.id;window.scrollTo({top:0,behavior:'smooth'});};
@@ -130,21 +90,12 @@ window.deleteProduct=async id=>{if(!confirm('تأكيد حذف المنتج؟'))
 function renderPosResults(){let q=$('posSearch').value?.toLowerCase()||'';$('posResults').innerHTML=products.filter(p=>(p.name+' '+(p.barcode||'')).toLowerCase().includes(q)&&q).slice(0,12).map(p=>`<div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding:10px 0;gap:8px"><div><b>${esc(p.name)}</b><div class="muted">${money(p.price)} · متاح ${p.quantity}</div></div><button onclick="addCart('${p.id}')">إضافة</button></div>`).join('');}
 $('posSearch').oninput=renderPosResults;
 window.addCart=id=>{let p=products.find(x=>x.id===id);if(!p)return;let c=cart.find(x=>x.id===id);if(c){if(c.qty>=p.quantity)return toast('الكمية غير متاحة');c.qty++;}else{if(p.quantity<1)return toast('المنتج غير متوفر');cart.push({id:p.id,name:p.name,price:p.price,qty:1});}renderCart();};
-function renderCart(){$('cartRows').innerHTML=cart.map(c=>`<tr><td>${esc(c.name)}</td><td>${money(c.price)}</td><td><input style="width:72px" type="number" min="1" max="${products.find(p=>p.id===c.id)?.quantity||1}" value="${c.qty}" onchange="setQty('${c.id}',this.value)"></td><td><button class="warn" onclick="removeCart('${c.id}')">×</button></td></tr>`).join('')||'<tr><td colspan="4" class="empty">الفاتورة فارغة</td></tr>';$('cartTotal').textContent=money(cart.reduce((s,c)=>s+c.price*c.qty,0));}
-window.setQty=(id,v)=>{let c=cart.find(x=>x.id===id),p=products.find(x=>x.id===id);if(c)c.qty=Math.max(1,Math.min(p.quantity,Math.floor(+v||1)));renderCart();};
-window.removeCart=id=>{cart=cart.filter(x=>x.id!==id);renderCart();};
-$('discount').oninput=()=>{};
-$('checkout').onclick=async()=>{if(!cart.length)return toast('أضف منتجات أولاً');let subtotal=cart.reduce((s,c)=>s+c.price*c.qty,0),discount=Math.max(0,+$('discount').value||0);if(discount>subtotal)return toast('الخصم أكبر من الإجمالي');for(let c of cart){let p=products.find(x=>x.id===c.id);if(!p||c.qty>p.quantity)return toast('راجع الكميات المتاحة');}
- let total=subtotal-discount;let {data: sale,error}=await db.from('sales').insert({user_id:currentUser.id,subtotal,discount,total}).select().single();if(error)return toast(error.message);
- let items=cart.map(c=>({sale_id:sale.id,product_id:c.id,product_name:c.name,quantity:c.qty,unit_price:c.price,line_total:c.qty*c.price,user_id:currentUser.id}));
- let ir=await db.from('sale_items').insert(items);if(ir.error){toast('تم إنشاء الفاتورة لكن تعذر حفظ تفاصيلها: '+ir.error.message);return;}
- for(let c of cart){let p=products.find(x=>x.id===c.id);let ur=await db.from('products').update({quantity:p.quantity-c.qty}).eq('id',p.id);if(ur.error)return toast('الفاتورة محفوظة لكن تحديث مخزون أحد الأصناف فشل: '+ur.error.message);}
- cart=[];$('discount').value=0;renderCart();await loadProducts();await refreshDashboard();await loadSales();toast('تم حفظ الفاتورة بنجاح');};
-async function loadSales(){let {data,error}=await db.from('sales').select('*').order('created_at',{ascending:false}).limit(100);if(error)return;$('salesRows').innerHTML=(data||[]).map(s=>`<tr><td>${s.id.slice(0,8)}</td><td>${new Date(s.created_at).toLocaleString('ar-EG')}</td><td>${money(s.subtotal)}</td><td>${money(s.discount)}</td><td>${money(s.total)}</td></tr>`).join('')||'<tr><td colspan="5" class="empty">لا توجد فواتير</td></tr>';}
-async function refreshDashboard(){let start=new Date();start.setHours(0,0,0,0);let {data:sales}=await db.from('sales').select('total').gte('created_at',start.toISOString());let {data:low}=await db.from('products').select('name,quantity,min_quantity').filter('quantity','lte','min_quantity');$('mSales').textContent=money((sales||[]).reduce((a,x)=>a+Number(x.total),0));$('mCount').textContent=(sales||[]).length;$('mProducts').textContent=products.length;let lows=products.filter(p=>p.quantity<=p.min_quantity);$('mLow').textContent=lows.length;$('lowList').innerHTML=lows.map(p=>`<div style="padding:8px;border-bottom:1px solid var(--line)">${esc(p.name)} <span class="pill">المتبقي ${p.quantity}</span></div>`).join('')||'لا توجد منتجات منخفضة المخزون';}
+function renderCart(){$('cartRows').innerHTML=cart.map(c=>`<tr><td>${esc(c.name)}</td><td>${money(c.price)}</td><td><input style="width:72px" type="number" min="1" max="${products.find(p=>p.id===c.id)?.quantity||1}" value="${c.qty}" onchange="setQty('${c.id}',this.value)"></td><td><button class="danger" onclick="removeCart('${c.id}')">×</button></td></tr>`).join('')||'<tr><td colspan="4" class="empty">الفاتورة فارغة</td></tr>';$('cartTotal').textContent=money(cart.reduce((s,c)=>s+c.price*c.qty,0));}
+window.setQty=(id,v)=>{let c=cart.find(x=>x.id===id),p=products.find(x=>x.id===id);if(c)c.qty=Math.max(1,Math.min(p.quantity,Math.floor(+v||1)));renderCart();};window.removeCart=id=>{cart=cart.filter(x=>x.id!==id);renderCart();};
+$('checkout').onclick=async()=>{if(!cart.length)return toast('أضف منتجات أولاً');let subtotal=cart.reduce((s,c)=>s+c.price*c.qty,0),discount=Math.max(0,+$('discount').value||0);if(discount>subtotal)return toast('الخصم أكبر من الإجمالي');for(let c of cart){let p=products.find(x=>x.id===c.id);if(!p||c.qty>p.quantity)return toast('راجع الكميات المتاحة');}let total=subtotal-discount;let {data:sale,error}=await db.from('sales').insert({user_id:currentUser.id,subtotal,discount,total}).select().single();if(error)return toast(error.message);let ir=await db.from('sale_items').insert(cart.map(c=>({sale_id:sale.id,product_id:c.id,product_name:c.name,quantity:c.qty,unit_price:c.price,line_total:c.qty*c.price,user_id:currentUser.id})));if(ir.error)return toast('تعذر حفظ تفاصيل الفاتورة: '+ir.error.message);for(let c of cart){let p=products.find(x=>x.id===c.id);let ur=await db.from('products').update({quantity:p.quantity-c.qty}).eq('id',p.id);if(ur.error)return toast('الفاتورة محفوظة لكن تحديث المخزون فشل: '+ur.error.message);}cart=[];$('discount').value=0;renderCart();await loadProducts();await refreshDashboard();await loadSales();toast('تم حفظ الفاتورة بنجاح');};
+async function loadSales(){let {data,error}=await db.from('sales').select('*').order('created_at',{ascending:false}).limit(100);if(error)return toast(error.message);$('salesRows').innerHTML=(data||[]).map(s=>`<tr><td>${s.id.slice(0,8)}</td><td>${new Date(s.created_at).toLocaleString('ar-EG')}</td><td>${money(s.subtotal)}</td><td>${money(s.discount)}</td><td>${money(s.total)}</td></tr>`).join('')||'<tr><td colspan="5" class="empty">لا توجد فواتير</td></tr>';}
+async function refreshDashboard(){let start=new Date();start.setHours(0,0,0,0);let {data:sales}=await db.from('sales').select('total').gte('created_at',start.toISOString());let lows=products.filter(p=>p.quantity<=p.min_quantity);$('mSales').textContent=money((sales||[]).reduce((a,x)=>a+Number(x.total),0));$('mCount').textContent=(sales||[]).length;$('mProducts').textContent=products.length;$('mLow').textContent=lows.length;$('lowList').innerHTML=lows.map(p=>`<div style="padding:9px;border-bottom:1px solid var(--line)">${esc(p.name)} <span class="pill">المتبقي ${p.quantity}</span></div>`).join('')||'لا توجد منتجات منخفضة المخزون';}
 $('saveExpense').onclick=async()=>{let title=$('eTitle').value.trim(),amount=+$('eAmount').value;if(!title||amount<=0)return toast('أدخل البيان والمبلغ');let {error}=await db.from('expenses').insert({title,amount,user_id:currentUser.id});if(error)return toast(error.message);$('eTitle').value='';$('eAmount').value='';loadExpenses();toast('تم حفظ المصروف');};
 async function loadExpenses(){let {data,error}=await db.from('expenses').select('*').order('created_at',{ascending:false}).limit(100);if(error)return toast(error.message);$('expenseRows').innerHTML=(data||[]).map(e=>`<tr><td>${esc(e.title)}</td><td>${money(e.amount)}</td><td>${new Date(e.created_at).toLocaleString('ar-EG')}</td></tr>`).join('')||'<tr><td colspan="3" class="empty">لا توجد مصروفات</td></tr>';}
-if('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(()=>{});
-init();
-</script>
-</body></html>
+if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});init();
+</script></body></html>
